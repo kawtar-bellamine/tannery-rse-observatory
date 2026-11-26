@@ -1,0 +1,645 @@
+{
+ "summary": {
+  "periode": "novembre 2025 à octobre 2026",
+  "releves": 220,
+  "anomalies": 6,
+  "eau_au_dela_mtd": 5,
+  "energie_au_dela_mtd": 5,
+  "valorisation_sous_cible": 5,
+  "potentiel": {
+   "eau_m3": 34534.0,
+   "energie_gj": 17560.0,
+   "co2_t": 782.2
+  },
+  "co2_total_t": 9399.2
+ },
+ "tanneries": [
+  {
+   "code": "T01",
+   "nom": "Tannerie du Vercors",
+   "region": "Auvergne-Rhône-Alpes",
+   "procede": "fini",
+   "salees": false,
+   "tonnes": 2102,
+   "eau": 21.3,
+   "eau_mtd": 25.0,
+   "energie": 11.37,
+   "energie_mtd": 14.0,
+   "co2": 524,
+   "valorisation": 0.926,
+   "score": {
+    "eau": 17.3,
+    "energie": 18.3,
+    "dechets": 20.0,
+    "feuille_de_route": 20.0,
+    "donnees": 20.0,
+    "total": 95.6
+   },
+   "evolution": {
+    "eau": 0.005,
+    "energie": 0.004,
+    "co2": 0.004
+   },
+   "potentiel": {
+    "eau_m3": 0.0,
+    "energie_gj": 0.0,
+    "co2_t": 0.0
+   }
+  },
+  {
+   "code": "T02",
+   "nom": "Mégisserie de l'Ardèche",
+   "region": "Auvergne-Rhône-Alpes",
+   "procede": "fini",
+   "salees": true,
+   "tonnes": 972,
+   "eau": 29.9,
+   "eau_mtd": 28.0,
+   "energie": 16.61,
+   "energie_mtd": 14.0,
+   "co2": 766,
+   "valorisation": 0.555,
+   "score": {
+    "eau": 11.5,
+    "energie": 8.4,
+    "dechets": 13.9,
+    "feuille_de_route": 20.0,
+    "donnees": 15.0,
+    "total": 68.8
+   },
+   "evolution": {
+    "eau": -0.1,
+    "energie": 0.011,
+    "co2": 0.011
+   },
+   "potentiel": {
+    "eau_m3": 1845.0,
+    "energie_gj": 2535.0,
+    "co2_t": 116.9
+   }
+  },
+  {
+   "code": "T03",
+   "nom": "Cuirs de la Vienne",
+   "region": "Nouvelle-Aquitaine",
+   "procede": "fini",
+   "salees": false,
+   "tonnes": 3056,
+   "eau": 23.9,
+   "eau_mtd": 25.0,
+   "energie": 15.24,
+   "energie_mtd": 14.0,
+   "co2": 629,
+   "valorisation": 0.895,
+   "score": {
+    "eau": 14.5,
+    "energie": 11.0,
+    "dechets": 20.0,
+    "feuille_de_route": 20.0,
+    "donnees": 15.0,
+    "total": 80.5
+   },
+   "evolution": {
+    "eau": 0.022,
+    "energie": 0.015,
+    "co2": 0.015
+   },
+   "potentiel": {
+    "eau_m3": 0.0,
+    "energie_gj": 3794.0,
+    "co2_t": 156.6
+   }
+  },
+  {
+   "code": "T04",
+   "nom": "Tannerie des Deux Rives",
+   "region": "Grand Est",
+   "procede": "wet_blue",
+   "salees": true,
+   "tonnes": 3956,
+   "eau": 23.3,
+   "eau_mtd": 18.0,
+   "energie": 4.04,
+   "energie_mtd": 3.0,
+   "co2": 189,
+   "valorisation": 0.598,
+   "score": {
+    "eau": 5.5,
+    "energie": 4.1,
+    "dechets": 15.0,
+    "feuille_de_route": 0.0,
+    "donnees": 20.0,
+    "total": 44.5
+   },
+   "evolution": {
+    "eau": -0.017,
+    "energie": -0.06,
+    "co2": -0.06
+   },
+   "potentiel": {
+    "eau_m3": 21019.0,
+    "energie_gj": 4107.0,
+    "co2_t": 192.1
+   }
+  },
+  {
+   "code": "T05",
+   "nom": "Cuirs du Tarn",
+   "region": "Occitanie",
+   "procede": "fini",
+   "salees": true,
+   "tonnes": 1520,
+   "eau": 30.9,
+   "eau_mtd": 28.0,
+   "energie": 11.93,
+   "energie_mtd": 14.0,
+   "co2": 528,
+   "valorisation": 0.741,
+   "score": {
+    "eau": 10.6,
+    "energie": 17.3,
+    "dechets": 18.5,
+    "feuille_de_route": 20.0,
+    "donnees": 15.0,
+    "total": 81.4
+   },
+   "evolution": {
+    "eau": -0.02,
+    "energie": -0.088,
+    "co2": -0.088
+   },
+   "potentiel": {
+    "eau_m3": 4383.0,
+    "energie_gj": 0.0,
+    "co2_t": 0.0
+   }
+  },
+  {
+   "code": "T06",
+   "nom": "Tannerie de la Loire",
+   "region": "Pays de la Loire",
+   "procede": "fini",
+   "salees": false,
+   "tonnes": 2087,
+   "eau": 19.6,
+   "eau_mtd": 25.0,
+   "energie": 10.6,
+   "energie_mtd": 14.0,
+   "co2": 450,
+   "valorisation": 0.948,
+   "score": {
+    "eau": 19.1,
+    "energie": 19.8,
+    "dechets": 20.0,
+    "feuille_de_route": 20.0,
+    "donnees": 15.0,
+    "total": 93.9
+   },
+   "evolution": {
+    "eau": -0.002,
+    "energie": -0.027,
+    "co2": -0.027
+   },
+   "potentiel": {
+    "eau_m3": 0.0,
+    "energie_gj": 0.0,
+    "co2_t": 0.0
+   }
+  },
+  {
+   "code": "T07",
+   "nom": "Peausserie du Jura",
+   "region": "Bourgogne-Franche-Comté",
+   "procede": "wet_blue",
+   "salees": false,
+   "tonnes": 1813,
+   "eau": 13.4,
+   "eau_mtd": 15.0,
+   "energie": 3.56,
+   "energie_mtd": 3.0,
+   "co2": 148,
+   "valorisation": 0.695,
+   "score": {
+    "eau": 16.1,
+    "energie": 8.4,
+    "dechets": 17.4,
+    "feuille_de_route": 20.0,
+    "donnees": 20.0,
+    "total": 81.9
+   },
+   "evolution": {
+    "eau": 0.003,
+    "energie": -0.037,
+    "co2": -0.037
+   },
+   "potentiel": {
+    "eau_m3": 0.0,
+    "energie_gj": 1013.0,
+    "co2_t": 42.3
+   }
+  },
+  {
+   "code": "T08",
+   "nom": "Tannerie Normande",
+   "region": "Normandie",
+   "procede": "fini",
+   "salees": false,
+   "tonnes": 1391,
+   "eau": 29.1,
+   "eau_mtd": 25.0,
+   "energie": 18.39,
+   "energie_mtd": 14.0,
+   "co2": 826,
+   "valorisation": 0.503,
+   "score": {
+    "eau": 9.0,
+    "energie": 5.0,
+    "dechets": 12.6,
+    "feuille_de_route": 10.0,
+    "donnees": 20.0,
+    "total": 56.6
+   },
+   "evolution": {
+    "eau": -0.162,
+    "energie": -0.023,
+    "co2": -0.023
+   },
+   "potentiel": {
+    "eau_m3": 5636.0,
+    "energie_gj": 6111.0,
+    "co2_t": 274.3
+   }
+  },
+  {
+   "code": "T09",
+   "nom": "Cuirs de Provence",
+   "region": "Provence-Alpes-Côte d'Azur",
+   "procede": "fini",
+   "salees": true,
+   "tonnes": 911,
+   "eau": 29.8,
+   "eau_mtd": 28.0,
+   "energie": 13.38,
+   "energie_mtd": 14.0,
+   "co2": 528,
+   "valorisation": 0.808,
+   "score": {
+    "eau": 11.6,
+    "energie": 14.5,
+    "dechets": 20.0,
+    "feuille_de_route": 0.0,
+    "donnees": 15.0,
+    "total": 61.1
+   },
+   "evolution": {
+    "eau": 0.009,
+    "energie": -0.012,
+    "co2": -0.012
+   },
+   "potentiel": {
+    "eau_m3": 1651.0,
+    "energie_gj": 0.0,
+    "co2_t": 0.0
+   }
+  },
+  {
+   "code": "T10",
+   "nom": "Tannerie du Limousin",
+   "region": "Nouvelle-Aquitaine",
+   "procede": "fini",
+   "salees": false,
+   "tonnes": 2611,
+   "eau": 18.6,
+   "eau_mtd": 25.0,
+   "energie": 12.13,
+   "energie_mtd": 14.0,
+   "co2": 477,
+   "valorisation": 0.901,
+   "score": {
+    "eau": 20.0,
+    "energie": 16.9,
+    "dechets": 20.0,
+    "feuille_de_route": 20.0,
+    "donnees": 15.0,
+    "total": 91.9
+   },
+   "evolution": {
+    "eau": -0.005,
+    "energie": -0.021,
+    "co2": -0.021
+   },
+   "potentiel": {
+    "eau_m3": 0.0,
+    "energie_gj": 0.0,
+    "co2_t": 0.0
+   }
+  }
+ ],
+ "mensuel": [
+  {
+   "mois": "2025-01-01",
+   "eau": 24.9,
+   "energie": 14.39
+  },
+  {
+   "mois": "2025-02-01",
+   "eau": 24.39,
+   "energie": 14.4
+  },
+  {
+   "mois": "2025-03-01",
+   "eau": 25.11,
+   "energie": 13.2
+  },
+  {
+   "mois": "2025-04-01",
+   "eau": 25.05,
+   "energie": 12.84
+  },
+  {
+   "mois": "2025-05-01",
+   "eau": 24.39,
+   "energie": 13.47
+  },
+  {
+   "mois": "2025-06-01",
+   "eau": 24.85,
+   "energie": 13.05
+  },
+  {
+   "mois": "2025-07-01",
+   "eau": 26.55,
+   "energie": 13.49
+  },
+  {
+   "mois": "2025-08-01",
+   "eau": 24.64,
+   "energie": 13.41
+  },
+  {
+   "mois": "2025-09-01",
+   "eau": 24.14,
+   "energie": 13.02
+  },
+  {
+   "mois": "2025-10-01",
+   "eau": 24.41,
+   "energie": 13.19
+  },
+  {
+   "mois": "2025-11-01",
+   "eau": 23.82,
+   "energie": 13.17
+  },
+  {
+   "mois": "2025-12-01",
+   "eau": 23.56,
+   "energie": 14.18
+  },
+  {
+   "mois": "2026-01-01",
+   "eau": 24.43,
+   "energie": 14.65
+  },
+  {
+   "mois": "2026-02-01",
+   "eau": 23.95,
+   "energie": 14.2
+  },
+  {
+   "mois": "2026-03-01",
+   "eau": 23.39,
+   "energie": 13.15
+  },
+  {
+   "mois": "2026-04-01",
+   "eau": 23.65,
+   "energie": 13.31
+  },
+  {
+   "mois": "2026-05-01",
+   "eau": 24.11,
+   "energie": 13.32
+  },
+  {
+   "mois": "2026-06-01",
+   "eau": 24.19,
+   "energie": 12.89
+  },
+  {
+   "mois": "2026-07-01",
+   "eau": 24.37,
+   "energie": 12.83
+  },
+  {
+   "mois": "2026-08-01",
+   "eau": 24.0,
+   "energie": 13.03
+  },
+  {
+   "mois": "2026-09-01",
+   "eau": 23.96,
+   "energie": 13.16
+  },
+  {
+   "mois": "2026-10-01",
+   "eau": 24.02,
+   "energie": 12.95
+  }
+ ],
+ "groupes": [
+  {
+   "theme": "eau",
+   "referente": "T10",
+   "membres": [
+    "T04",
+    "T08",
+    "T05",
+    "T02",
+    "T09"
+   ],
+   "leviers": "Lavages par lots et bains courts (MTD 4), recyclage des bains, comptage par atelier"
+  },
+  {
+   "theme": "energie",
+   "referente": "T06",
+   "membres": [
+    "T04",
+    "T08",
+    "T02",
+    "T07",
+    "T03"
+   ],
+   "leviers": "Bains courts (MTD 27), récupération de chaleur au séchage, isolation des réseaux d'eau chaude"
+  },
+  {
+   "theme": "dechets",
+   "referente": "T06",
+   "membres": [
+    "T08",
+    "T02",
+    "T04",
+    "T07",
+    "T05"
+   ],
+   "leviers": "Valorisation des refentes et dérayures, refendage en tripe (MTD 21 à 23), récupération du chrome"
+  }
+ ],
+ "anomalies": [
+  {
+   "tannerie": "T09",
+   "mois": "2025-05-01",
+   "type": "DOUBLON",
+   "detail": "Relevé saisi deux fois"
+  },
+  {
+   "tannerie": "T05",
+   "mois": "2026-04-01",
+   "type": "TONNAGE_NUL",
+   "detail": "Tonnage nul : intensités incalculables"
+  },
+  {
+   "tannerie": "T03",
+   "mois": "2025-04-01",
+   "type": "EAU_LITRES",
+   "detail": "Volume d'eau hors d'échelle, probablement saisi en litres"
+  },
+  {
+   "tannerie": "T06",
+   "mois": "2026-01-01",
+   "type": "GAZ_MWH",
+   "detail": "Consommation de gaz hors d'échelle, probablement saisie en MWh"
+  },
+  {
+   "tannerie": "T02",
+   "mois": "2026-03-01",
+   "type": "VALORISE_SUP",
+   "detail": "Déchets valorisés supérieurs aux déchets"
+  },
+  {
+   "tannerie": "T10",
+   "mois": "2025-07-01",
+   "type": "MOIS_MANQUANT",
+   "detail": "Aucun relevé ce mois-ci"
+  }
+ ],
+ "actions": [
+  {
+   "tannerie": "T02",
+   "theme": "eau",
+   "action": "Lavages par lots au lieu de lavages en continu (MTD 4a)",
+   "echeance": "2025-09-30",
+   "realisee_le": "2025-09-15",
+   "gain_attendu": 0.15,
+   "statut": "Réalisée à l'échéance"
+  },
+  {
+   "tannerie": "T04",
+   "theme": "energie",
+   "action": "Bains courts en tannage et retannage (MTD 27)",
+   "echeance": "2026-03-31",
+   "realisee_le": "2026-04-20",
+   "gain_attendu": 0.12,
+   "statut": "Réalisée en retard"
+  },
+  {
+   "tannerie": "T04",
+   "theme": "eau",
+   "action": "Recyclage des bains de chaulage",
+   "echeance": "2026-06-30",
+   "realisee_le": "",
+   "gain_attendu": 0.1,
+   "statut": "Échue, non réalisée"
+  },
+  {
+   "tannerie": "T08",
+   "theme": "eau",
+   "action": "Compteurs d'eau par atelier et lavages par lots",
+   "echeance": "2025-12-31",
+   "realisee_le": "2025-11-30",
+   "gain_attendu": 0.18,
+   "statut": "Réalisée à l'échéance"
+  },
+  {
+   "tannerie": "T08",
+   "theme": "dechets",
+   "action": "Valorisation des refentes et dérayures (MTD 21-23)",
+   "echeance": "2026-05-31",
+   "realisee_le": "",
+   "gain_attendu": 0.0,
+   "statut": "Échue, non réalisée"
+  },
+  {
+   "tannerie": "T05",
+   "theme": "energie",
+   "action": "Récupération de chaleur sur le séchage",
+   "echeance": "2026-02-28",
+   "realisee_le": "2026-02-10",
+   "gain_attendu": 0.08,
+   "statut": "Réalisée à l'échéance"
+  },
+  {
+   "tannerie": "T07",
+   "theme": "energie",
+   "action": "Isolation des réseaux d'eau chaude",
+   "echeance": "2026-04-30",
+   "realisee_le": "2026-04-30",
+   "gain_attendu": 0.06,
+   "statut": "Réalisée à l'échéance"
+  },
+  {
+   "tannerie": "T01",
+   "theme": "dechets",
+   "action": "Tri des chutes de cuir fini pour recyclage",
+   "echeance": "2025-06-30",
+   "realisee_le": "2025-06-15",
+   "gain_attendu": 0.0,
+   "statut": "Réalisée à l'échéance"
+  },
+  {
+   "tannerie": "T09",
+   "theme": "eau",
+   "action": "Réutilisation des eaux de rinçage",
+   "echeance": "2026-09-30",
+   "realisee_le": "",
+   "gain_attendu": 0.1,
+   "statut": "Échue, non réalisée"
+  },
+  {
+   "tannerie": "T03",
+   "theme": "energie",
+   "action": "Variateurs sur les pompes et ventilateurs",
+   "echeance": "2026-12-31",
+   "realisee_le": "",
+   "gain_attendu": 0.05,
+   "statut": "À venir"
+  }
+ ],
+ "sources": [
+  {
+   "cle": "MTD4",
+   "libelle": "Eau : 16 à 25 m3/t (peaux fraîches, jusqu'au cuir fini)",
+   "reference": "Décision 2013/84/UE, MTD 4, tableau 1"
+  },
+  {
+   "cle": "MTD27",
+   "libelle": "Énergie : moins de 14 GJ/t (jusqu'au cuir fini), moins de 3 GJ/t (wet blue)",
+   "reference": "Décision 2013/84/UE, MTD 27, tableau 6"
+  },
+  {
+   "cle": "MTD21-25",
+   "libelle": "Déchets : valorisation des sous-produits, refentes, chrome",
+   "reference": "Décision 2013/84/UE, MTD 21 à 25"
+  },
+  {
+   "cle": "GAZ",
+   "libelle": "Gaz naturel 0,215 kgCO2e/kWh PCS",
+   "reference": "Nos Gestes Climat, intensité carbone du gaz, mix 2022"
+  },
+  {
+   "cle": "ELEC",
+   "libelle": "Électricité France 30,2 gCO2e/kWh (cycle de vie)",
+   "reference": "RTE, Bilan électrique 2024, Les émissions"
+  }
+ ]
+}

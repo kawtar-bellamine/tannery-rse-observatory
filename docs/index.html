@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observatoire RSE des tanneries</title>
+<meta name="description" content="Énergie, eau, déchets et carbone de dix tanneries fictives, comparés aux meilleures techniques disponibles européennes.">
+<style>
+:root { --bg: #faf7f2; --panel: #ffffff; --line: #ece4d8; --text: #2b2118; --muted: #7d6e60; --brand: #f37021;
+  --brand-soft: #fdeee3; --ok: #2f7d4f; --ok-soft: #e6f3ea; --bad: #b3402a; --bad-soft: #f9e7e3; --water: #2f74b5; --energy: #d08a12; }
+@media (prefers-color-scheme: dark) { :root { --bg: #16120e; --panel: #1f1914; --line: #352b22; --text: #f3ece3; --muted: #b3a493;
+  --brand: #ff8a3d; --brand-soft: #3a2416; --ok: #5cc184; --ok-soft: #173225; --bad: #ff8a74; --bad-soft: #3b1d17; --water: #6aa8e6; --energy: #f0b54a; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 Georgia, "Times New Roman", serif; }
+.sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px 56px; }
+header { border-bottom: 3px solid var(--brand); padding: 34px 0 22px; margin-bottom: 22px; }
+header .kicker { font: 600 12px/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
+header h1 { margin: 8px 0 6px; font-size: 32px; font-weight: 600; letter-spacing: -.01em; }
+header p { margin: 0; color: var(--muted); max-width: 780px; font-family: system-ui, sans-serif; font-size: 15px; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+@media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .kpis { grid-template-columns: minmax(0, 1fr); } }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.kpi .t { font: 600 11px system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.kpi .v { font-size: 30px; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.kpi .s { font: 13px system-ui, sans-serif; color: var(--muted); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 16px; min-width: 0; }
+.panel h2 { margin: 0 0 4px; font-size: 20px; font-weight: 600; }
+.hint { margin: 0 0 14px; color: var(--muted); font: 13.5px/1.5 system-ui, sans-serif; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font: 13.5px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+td.r, th.r { text-align: right; }
+.pill { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 12px; font-weight: 600; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); } .pill.bad { background: var(--bad-soft); color: var(--bad); }
+.stack { display: flex; height: 10px; border-radius: 6px; overflow: hidden; background: var(--line); min-width: 120px; }
+.stack i { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font: 12.5px system-ui, sans-serif; color: var(--muted); margin-top: 8px; }
+.legend b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 900px) { .groups { grid-template-columns: minmax(0, 1fr); } }
+.group { border: 1px solid var(--line); border-top: 4px solid var(--brand); border-radius: 12px; padding: 14px; font: 13.5px/1.55 system-ui, sans-serif; }
+.group h3 { margin: 0 0 6px; font: 600 17px Georgia, serif; }
+.group .lbl { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; margin-top: 8px; }
+svg text { fill: var(--muted); font: 11px system-ui, sans-serif; }
+.sources li { margin: 4px 0; font: 13px system-ui, sans-serif; }
+a { color: var(--brand); }
+.status { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.st-ok { background: var(--ok-soft); color: var(--ok); } .st-late { background: #fff4d6; color: #8a6100; }
+.st-bad { background: var(--bad-soft); color: var(--bad); } .st-next { background: var(--line); color: var(--muted); }
+@media (prefers-color-scheme: dark) { .st-late { background: #3a2f12; color: #f0c45a; } }
+.trend { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 700px) { .trend { grid-template-columns: minmax(0, 1fr); } }
+.trend h3 { margin: 0 0 4px; font: 600 13px system-ui, sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.potbar { display: grid; grid-template-columns: 170px minmax(0, 1fr) 72px; align-items: center; gap: 10px; font: 13px system-ui, sans-serif; margin: 7px 0; }
+.potbar .track { height: 12px; background: var(--line); border-radius: 6px; overflow: hidden; }
+.potbar .fill { height: 100%; background: var(--brand); border-radius: 6px; }
+.potbar .n { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .potbar { grid-template-columns: 110px minmax(0, 1fr) 60px; } }
+th[data-k] { cursor: pointer; user-select: none; } th[data-k]:hover { color: var(--brand); }
+footer { color: var(--muted); font: 12.5px system-ui, sans-serif; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Transformation environnementale des filières</div>
+    <h1>Observatoire RSE des tanneries</h1>
+    <p>Énergie, eau, déchets et carbone de dix tanneries fournisseurs, mesurés par tonne de peau brute et comparés aux meilleures techniques disponibles européennes, pour préparer les groupes techniques et piloter les feuilles de route.</p>
+    <p class="sans" id="period" style="margin-top:8px;font-size:13px"></p>
+  </header>
+  <div class="kpis sans">
+    <div class="kpi"><div class="t">Carbone scopes 1 et 2</div><div class="v" id="k1"></div><div class="s" id="k1s"></div></div>
+    <div class="kpi"><div class="t">Eau au-delà des MTD</div><div class="v" id="k2"></div><div class="s" id="k2s"></div></div>
+    <div class="kpi"><div class="t">Énergie au-delà des MTD</div><div class="v" id="k3"></div><div class="s" id="k3s"></div></div>
+    <div class="kpi"><div class="t">Potentiel annuel</div><div class="v" id="k4"></div><div class="s" id="k4s"></div></div>
+  </div>
+
+  <section class="panel">
+    <h2>Scorecard fournisseurs</h2>
+    <p class="hint">Cinq piliers notés sur 20 avec des règles publiables : eau et énergie selon l'écart à la fourchette MTD, déchets selon le taux de valorisation (cible 80 %), feuille de route selon les actions réalisées à l'échéance, données selon les anomalies de saisie. Cliquer sur une colonne pour trier.</p>
+    <div class="tablewrap"><table><thead><tr><th data-k="nom">Tannerie</th><th>Procédé</th><th class="r" data-k="eau">Eau m³/t</th><th class="r" data-k="energie">Énergie GJ/t</th><th class="r" data-k="co2">CO₂ kg/t</th><th class="r" data-k="valorisation">Valorisation</th><th>Piliers</th><th class="r" data-k="total">Score ▾</th></tr></thead><tbody id="sc"></tbody></table></div>
+    <div class="legend"><span><b style="background:var(--water)"></b>Eau</span><span><b style="background:var(--energy)"></b>Énergie</span><span><b style="background:#7a6a5a"></b>Déchets</span><span><b style="background:var(--brand)"></b>Feuille de route</span><span><b style="background:#b9a88f"></b>Données</span></div>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>Position par rapport aux MTD</h2>
+      <p class="hint">Intensité divisée par le haut de la fourchette MTD (eau, MTD 4) ou par le plafond (énergie, MTD 27). Au-delà de 1, la tannerie dépasse la référence.</p>
+      <svg id="mtd" viewBox="0 0 520 330" width="100%" role="img" aria-label="Écart aux MTD par tannerie"></svg>
+      <div class="legend"><span><b style="background:var(--water)"></b>Eau</span><span><b style="background:var(--energy)"></b>Énergie</span></div>
+    </section>
+    <section class="panel">
+      <h2>Potentiel de réduction par tannerie</h2>
+      <p class="hint">tCO₂e évitées chaque année si la tannerie rejoignait le plafond d'énergie MTD, et m³ d'eau si elle rejoignait le haut de la fourchette d'eau.</p>
+      <div id="pot"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Tendance mensuelle des tanneries de cuir fini</h2>
+    <p class="hint">Intensités de l'ensemble des tanneries de cuir fini, mois par mois, après exclusion des relevés anormaux. La hausse d'énergie en hiver et la baisse d'eau après les actions de fin 2025 se lisent directement.</p>
+    <div class="trend"><div><h3>Eau, m³/t</h3><svg id="tw" width="100%" role="img" aria-label="Eau par tonne, par mois"></svg></div><div><h3>Énergie, GJ/t</h3><svg id="te" width="100%" role="img" aria-label="Énergie par tonne, par mois"></svg></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>Feuilles de route</h2>
+    <p class="hint">Statut de chaque action au 30 novembre 2026, et effet mesuré sur l'intensité du thème entre janvier à octobre 2025 et janvier à octobre 2026.</p>
+    <div class="tablewrap"><table><thead><tr><th>Tannerie</th><th>Action</th><th>Échéance</th><th>Statut</th><th class="r">Effet mesuré</th></tr></thead><tbody id="ev"></tbody></table></div>
+  </section>
+
+  <section class="panel">
+    <h2>Groupes techniques de la journée Observatoire</h2>
+    <p class="hint">Un groupe par thème : les tanneries au-delà de la référence, et une tannerie référente qui partage ses pratiques. <a href="note_journee_observatoire.pdf">Note de préparation (PDF)</a></p>
+    <div class="groups" id="groups"></div>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>Qualité des données</h2>
+      <p class="hint">Chaque anomalie est écartée des calculs et signalée au fournisseur, jamais corrigée en silence.</p>
+      <div class="tablewrap"><table><thead><tr><th>Tannerie</th><th>Mois</th><th>Anomalie</th></tr></thead><tbody id="an"></tbody></table></div>
+    </section>
+    <section class="panel">
+      <h2>Références</h2>
+      <ul class="sources" id="src"></ul>
+    </section>
+  </div>
+  <footer>Données fictives et reproductibles : aucune tannerie réelle. Code, tests et méthode dans le README du dépôt.</footer>
+</div>
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const fr = (x, d = 0) => x.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (x, s) => (x == null ? "n.d." : (s && x > 0 ? "+" : "") + fr(x * 100, 0) + " %");
+const NAMES = { eau: "Eau", energie: "Énergie", dechets: "Déchets" };
+const PILIERS = { eau: "Eau", energie: "Énergie", dechets: "Déchets", feuille_de_route: "Feuille de route", donnees: "Données" };
+const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+const STATUT = { "Réalisée à l'échéance": "st-ok", "Réalisée en retard": "st-late", "Échue, non réalisée": "st-bad", "À venir": "st-next" };
+fetch("data.json").then((r) => r.json()).then((D) => {
+  const S = D.summary, T = D.tanneries, by = Object.fromEntries(T.map((t) => [t.code, t]));
+  const nom = (c) => esc(by[c] ? by[c].nom : c);  // une anomalie peut viser un fournisseur sans indicateur
+  $("#period").textContent = `Période analysée : ${S.periode}. ${S.releves} relevés mensuels contrôlés, ${S.anomalies} anomalies écartées.`;
+  $("#k1").textContent = fr(S.co2_total_t) + " t"; $("#k1s").textContent = "CO₂e sur 12 mois, gaz et électricité";
+  $("#k2").textContent = S.eau_au_dela_mtd; $("#k3").textContent = S.energie_au_dela_mtd;
+  $("#k2s").textContent = $("#k3s").textContent = `tanneries sur ${T.length}`;
+  $("#k4").textContent = fr(S.potentiel.co2_t) + " t"; $("#k4s").textContent = `CO₂e, ${fr(S.potentiel.eau_m3)} m³ d'eau, ${fr(S.potentiel.energie_gj)} GJ`;
+
+  // scorecard triable
+  const cols = { eau: "var(--water)", energie: "var(--energy)", dechets: "#7a6a5a", feuille_de_route: "var(--brand)", donnees: "#b9a88f" };
+  let sortKey = "total", asc = false;
+  const val = (t, k) => (k === "total" ? t.score.total : t[k]);
+  const drawScore = () => {
+    const rows = [...T].sort((a, b) => { const x = val(a, sortKey), y = val(b, sortKey); return (x < y ? -1 : x > y ? 1 : 0) * (asc ? 1 : -1); });
+    $("#sc").innerHTML = rows.map((t) => {
+      const bar = Object.keys(cols).map((k) => `<i style="width:${t.score[k]}%;background:${cols[k]}" title="${PILIERS[k]} : ${fr(t.score[k], 1)}/20"></i>`).join("");
+      const w = t.eau > t.eau_mtd ? "bad" : "ok", e = t.energie > t.energie_mtd ? "bad" : "ok", v = t.valorisation < 0.8 ? "bad" : "ok";
+      return `<tr><td><b>${esc(t.nom)}</b><br><span style="color:var(--muted);font-size:12px">${esc(t.region)}</span></td><td>${t.procede === "fini" ? "cuir fini" : "wet blue"}${t.salees ? ", salées" : ""}</td><td class="r"><span class="pill ${w}" title="MTD ≤ ${t.eau_mtd}">${fr(t.eau, 1)}</span></td><td class="r"><span class="pill ${e}" title="MTD < ${t.energie_mtd}">${fr(t.energie, 1)}</span></td><td class="r">${fr(t.co2)}</td><td class="r"><span class="pill ${v}">${pct(t.valorisation)}</span></td><td><div class="stack">${bar}</div></td><td class="r"><b>${fr(t.score.total, 1)}</b></td></tr>`;
+    }).join("");
+    document.querySelectorAll("th[data-k]").forEach((th) => { th.textContent = th.textContent.replace(/ [▾▴]$/, "") + (th.dataset.k === sortKey ? (asc ? " ▴" : " ▾") : ""); });
+  };
+  document.querySelectorAll("th[data-k]").forEach((th) => th.addEventListener("click", () => {
+    const k = th.dataset.k; asc = k === sortKey ? !asc : k === "nom"; sortKey = k; drawScore();
+  }));
+  drawScore();
+
+  // écart aux MTD
+  const W = 520, rowH = 30, x0 = 150, xmax = 1.6, sx = (v) => x0 + (Math.min(v, xmax) / xmax) * (W - x0 - 20);
+  let g = `<line x1="${sx(1)}" x2="${sx(1)}" y1="0" y2="${T.length * rowH}" stroke="currentColor" stroke-dasharray="4 4" opacity=".5"/><text x="${sx(1) + 4}" y="${T.length * rowH + 14}">référence MTD</text>`;
+  [...T].sort((a, b) => Math.max(b.eau / b.eau_mtd, b.energie / b.energie_mtd) - Math.max(a.eau / a.eau_mtd, a.energie / a.energie_mtd)).forEach((t, i) => {
+    const y = i * rowH + 6, rw = t.eau / t.eau_mtd, re = t.energie / t.energie_mtd;
+    g += `<text x="0" y="${y + 13}">${esc(t.nom.length > 22 ? t.nom.slice(0, 21) + "…" : t.nom)}</text>`;
+    g += `<rect x="${x0}" y="${y}" width="${sx(rw) - x0}" height="9" rx="3" fill="var(--water)"><title>Eau : ${fr(t.eau, 1)} m³/t, MTD ≤ ${t.eau_mtd}</title></rect>`;
+    g += `<rect x="${x0}" y="${y + 11}" width="${sx(re) - x0}" height="9" rx="3" fill="var(--energy)"><title>Énergie : ${fr(t.energie, 2)} GJ/t, MTD < ${t.energie_mtd}</title></rect>`;
+  });
+  $("#mtd").setAttribute("viewBox", `0 0 ${W} ${T.length * rowH + 22}`); $("#mtd").innerHTML = g;
+
+  // potentiel par tannerie
+  const P = T.filter((t) => t.potentiel.co2_t > 0 || t.potentiel.eau_m3 > 0).sort((a, b) => b.potentiel.co2_t - a.potentiel.co2_t);
+  const pmax = Math.max(...P.map((t) => t.potentiel.co2_t), 1);
+  $("#pot").innerHTML = P.map((t) => `<div class="potbar"><span>${esc(t.nom)}</span><div class="track"><div class="fill" style="width:${(t.potentiel.co2_t / pmax) * 100}%"></div></div><span class="n"><b>${fr(t.potentiel.co2_t)} t</b><br><span style="color:var(--muted);font-size:11.5px">${fr(t.potentiel.eau_m3)} m³</span></span></div>`).join("") +
+    `<p class="hint" style="margin:10px 0 0">Les autres tanneries sont déjà sous les deux références : aucune économie ne leur est attribuée.</p>`;
+
+  // tendances mensuelles
+  const line = (id, key, ref, refLabel, color) => {
+    const M = D.mensuel, w = 560, h = 210, l = 34, r = 10, t = 14, b = 26;
+    const vals = M.map((m) => m[key]), lo = Math.floor(Math.min(...vals, ref) * 0.97);
+    const step = Math.max(1, Math.ceil((Math.max(...vals, ref) * 1.03 - lo) / 4)), hi = lo + 4 * step;  // graduations entières
+    const X = (i) => l + (i / (M.length - 1)) * (w - l - r), Y = (v) => t + (1 - (v - lo) / (hi - lo)) * (h - t - b);
+    let s = "";
+    for (let k = 0; k <= 4; k++) { const v = lo + step * k; s += `<line x1="${l}" x2="${w - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".08"/><text x="${l - 5}" y="${Y(v) + 4}" text-anchor="end">${fr(v, 0)}</text>`; }
+    s += `<line x1="${l}" x2="${w - r}" y1="${Y(ref)}" y2="${Y(ref)}" stroke="currentColor" stroke-dasharray="4 4" opacity=".55"/><text x="${w - r}" y="${Y(ref) - 6}" text-anchor="end">${refLabel}</text>`;
+    s += `<polyline fill="none" stroke="${color}" stroke-width="2.2" stroke-linejoin="round" points="${M.map((m, i) => `${X(i)},${Y(m[key])}`).join(" ")}"/>`;
+    M.forEach((m, i) => {
+      const [yy, mm] = m.mois.split("-").map(Number);
+      s += `<circle cx="${X(i)}" cy="${Y(m[key])}" r="3" fill="${color}"><title>${MOIS[mm - 1]} ${yy} : ${fr(m[key], 1)}</title></circle>`;
+      if (mm === 1 || i === 0) s += `<text x="${X(i)}" y="${h - 6}" text-anchor="middle">${MOIS[mm - 1]} ${yy}</text>`;
+    });
+    $(id).setAttribute("viewBox", `0 0 ${w} ${h}`); $(id).innerHTML = s;
+  };
+  line("#tw", "eau", 25, "MTD peaux fraîches : 25", "var(--water)");
+  line("#te", "energie", 14, "MTD : 14", "var(--energy)");
+
+  // feuilles de route
+  const order = { "Échue, non réalisée": 0, "Réalisée en retard": 1, "Réalisée à l'échéance": 2, "À venir": 3 };
+  $("#ev").innerHTML = [...D.actions].sort((a, b) => order[a.statut] - order[b.statut] || a.echeance.localeCompare(b.echeance)).map((a) => {
+    const t = by[a.tannerie], effet = a.realisee_le && t && a.theme !== "dechets" ? pct(t.evolution[a.theme], true) : "";
+    const d = a.echeance.split("-");
+    return `<tr><td>${nom(a.tannerie)}</td><td style="white-space:normal">${esc(a.action)}</td><td>${d[2]}/${d[1]}/${d[0]}</td><td><span class="status ${STATUT[a.statut] || "st-next"}">${esc(a.statut)}</span></td><td class="r">${effet}</td></tr>`;
+  }).join("");
+
+  $("#groups").innerHTML = D.groupes.map((gr) => `<div class="group"><h3>${NAMES[gr.theme]}</h3><div class="lbl">Référente</div>${nom(gr.referente)}<div class="lbl">Participants (${gr.membres.length})</div>${gr.membres.map(nom).join(", ")}<div class="lbl">Sujets de travail</div>${esc(gr.leviers)}</div>`).join("");
+  $("#an").innerHTML = D.anomalies.map((a) => `<tr><td>${nom(a.tannerie)}</td><td>${esc(a.mois.slice(0, 7))}</td><td style="white-space:normal">${esc(a.detail)}</td></tr>`).join("");
+  $("#src").innerHTML = D.sources.map((s) => `<li><b>${esc(s.libelle)}</b><br>${esc(s.reference)}</li>`).join("");
+}).catch((e) => { document.querySelector(".wrap").insertAdjacentHTML("beforeend", `<p class="hint">Données indisponibles : ${esc(e.message)}</p>`); });
+</script>
+</body>
+</html>
